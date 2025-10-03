@@ -32,7 +32,7 @@ export const updateTask = async (req, res) => {
     res.status(200).json(task);
   } catch (error) {
     console.log(`Error in Update Task, ${error.message}`);
-    res.status(400).json({ error: "Failed to Update Task" });
+    res.status(500).json({ error: "Failed to Update Task" });
   }
 };
 
@@ -41,7 +41,7 @@ export const deleteTask = async (req, res) => {
     const task = await Task.deleteOne({ _id: req.params.id });
     res.status(200).json(task);
   } catch (error) {
-    console.log(`Error in Update Task, ${error.message}`);
-    res.status(400).json({ error: "Failed to Delete Task" });
+    console.log(`Error in Delete Task, ${error.message}`);
+    res.status(500).json({ error: "Failed to Delete Task" });
   }
 };
